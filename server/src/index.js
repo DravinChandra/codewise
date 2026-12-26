@@ -21,11 +21,16 @@ if (useMongo) {
     .catch(err=>console.error("MongoDB connection failed:",err.message));
 }
 
-app.get("/health", (_req,res)=>res.json({
-  status:"ok",
-  service:"cloudwise-api",
-  database: useMongo && mongoose.connection.readyState===1 ? "connected" : "memory-mode",
-  timestamp:new Date().toISOString()
+app.get("/health", (_req, res) => res.json({
+  status: "ok",
+  service: "cloudwise-api",
+  database: useMongo && mongoose.connection.readyState === 1
+    ? "connected"
+    : "memory-mode",
+  roll_no: process.env.ROLL_NO || "YOUR_ROLL_NUMBER",
+  problem: "CloudWise",
+  commit: process.env.RENDER_GIT_COMMIT || "local",
+  timestamp: new Date().toISOString()
 }));
 
 app.post("/api/estimate",(req,res)=>{
